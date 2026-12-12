@@ -1,0 +1,22 @@
+# Compilados y artefactos Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# IDEs y sistema operativo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Variables locales y posibles secretos
+.env
+*.local
+application-local.yml
+application-local.properties
