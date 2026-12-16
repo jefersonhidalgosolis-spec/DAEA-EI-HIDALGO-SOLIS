@@ -14,4 +14,19 @@ public class ApiExceptionHandler {
     problem.setTitle("Pedido no encontrado");
     return problem;
   }
+
+  @ExceptionHandler(IllegalArgumentException.class)
+  public ProblemDetail argumentoInvalido(IllegalArgumentException e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    problem.setTitle("Parámetro inválido");
+    return problem;
+  }
+
+  @ExceptionHandler(PedidosServiceNoDisponibleException.class)
+  public ProblemDetail pedidosNoDisponible(PedidosServiceNoDisponibleException e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+        HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+    problem.setTitle("Servicio de pedidos no disponible");
+    return problem;
+  } 
 }

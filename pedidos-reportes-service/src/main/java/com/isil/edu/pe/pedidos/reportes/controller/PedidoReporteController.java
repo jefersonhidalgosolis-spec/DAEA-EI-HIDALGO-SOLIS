@@ -2,7 +2,9 @@ package com.isil.edu.pe.pedidos.reportes.controller;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
+import com.isil.edu.pe.pedidos.reportes.controller.dto.EstadisticasRevisionResponse;
 import com.isil.edu.pe.pedidos.reportes.controller.dto.PedidoResponse;
+import com.isil.edu.pe.pedidos.reportes.controller.dto.PedidoRevisionResponse;
 import com.isil.edu.pe.pedidos.reportes.controller.dto.ProductoVendidoDto;
 import com.isil.edu.pe.pedidos.reportes.controller.dto.ResumenPedidosDto;
 import com.isil.edu.pe.pedidos.reportes.service.PedidoReporteService;
@@ -70,6 +72,26 @@ public class PedidoReporteController {
         .stream()
         .map(ProductoVendidoDto::from)
         .toList();
+  }
+
+  @GetMapping(value = "/revisiones", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<List<PedidoRevisionResponse>> listarRevisiones(
+      @RequestParam(name = "estado", required = false) String estado) {
+    List<PedidoRevisionResponse> respuesta = reporteService.listarRevisiones(estado)
+        .stream()
+        .map(PedidoRevisionResponse::from)
+        .toList();
+    return ResponseEntity.ok(respuesta);
+  }
+
+  @GetMapping(
+      value = "/estadisticas/revisiones",
+      produces = MediaType.APPLICATION_JSON_VALUE
+  )
+  public ResponseEntity<EstadisticasRevisionResponse> obtenerEstadisticasRevisiones() {
+    return ResponseEntity.ok(
+        EstadisticasRevisionResponse.from(reporteService.obtenerEstadisticasRevisiones())
+    );
   }
 
 }
